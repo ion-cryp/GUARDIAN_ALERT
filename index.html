@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GuardianAlert - Login / Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="left-section">
+      <div class="logo-container">
+        <i class="fas fa-shield-alt logo-icon"></i>
+        <h1 class="logo-text">Guardian<span>Alert</span></h1>
+        <p class="tagline">Secure connections for students and parents</p>
+      </div>
+      
+      <div class="features-section">
+        <h2><i class="fas fa-star"></i> Key Features</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-qrcode"></i>
+            </div>
+            <div class="feature-content">
+              <h3>Quick QR Alerts</h3>
+              <p>Generate instant emergency QR codes for immediate parent notification.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-stethoscope"></i>
+            </div>
+            <div class="feature-content">
+              <h3>Clinic Integration</h3>
+              <p>Direct communication with school clinic for medical emergencies.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <div class="feature-content">
+              <h3>Real-time Alerts</h3>
+              <p>Send instant alerts via SMS, call, or email.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="feature-content">
+              <h3>Secure & Private</h3>
+              <p>Your data is protected with industry-standard security measures.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-history"></i>
+            </div>
+            <div class="feature-content">
+              <h3>Activity Tracking</h3>
+              <p>Monitor all alerts and communications in one place.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="feature-content">
+              <h3>Parent Connect</h3>
+              <p>Keep parents informed about their child's well-being at school.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Section - Authentication Forms -->
+    <div class="right-section">
+      <!-- Student Authentication -->
+      <div class="auth-section">
+        <h3 style="color: #4f46e5;"><i class="fas fa-user-graduate"></i> Student Access</h3>
+        
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="student-login-tab">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </button>
+          <button type="button" class="auth-tab" id="student-signup-tab">
+            <i class="fas fa-user-plus"></i> Sign Up
+          </button>
+        </div>
+
+        <div class="auth-forms">
+          <form id="student-login-form" class="auth-form active" onsubmit="return false;">
+            <div class="input-group">
+              <i class="fas fa-user"></i>
+              <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-primary" onclick="loginUser(event)">
+              <i class="fas fa-arrow-right"></i> Student Login
+            </button>
+            <p id="login-error" class="error-msg"></p>
+          </form>
+
+          <form id="student-signup-form" class="auth-form" onsubmit="return false;">
+            <div class="name-group">
+              <div class="input-group">
+                <input type="text" id="new-firstname" placeholder="First Name" required>
+              </div>
+              <div class="input-group">
+                <input type="text" id="new-middlename" placeholder="Middle Name">
+              </div>
+              <div class="input-group">
+                <input type="text" id="new-lastname" placeholder="Last Name" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-id-badge"></i>
+              <input type="text" id="new-lrn" placeholder="LRN (10–12 digits)" pattern="[0-9]{10,12}" required>
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-graduation-cap"></i>
+              <select id="school-year" required>
+                <option value="" disabled selected>Select School Year</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10">Grade 10</option>
+                <option value="Senior High School">Senior High School</option>
+              </select>
+            </div>
+
+            <div class="input-group" id="strand-group" style="display: none;">
+              <i class="fas fa-code-branch"></i>
+              <select id="strand">
+                <option value="" disabled selected>Select Strand</option>
+                <option value="HUMSS">HUMSS</option>
+                <option value="ABM">ABM</option>
+                <option value="STEM">STEM</option>
+                <option value="GAS">GAS</option>
+                <option value="TVL ICT">TVL ICT</option>
+                <option value="TVL EIM">TVL EIM</option>
+                <option value="TVL HE">TVL HE</option>
+              </select>
+            </div>
+
+            <div class="phone-group">
+              <div class="country-code">
+                <i class="fas fa-flag"></i>
+                <select id="parent-country-code" required>
+                  <option value="+63">+63 PH</option>
+                  <option value="+1">+1 US</option>
+                  <option value="+44">+44 UK</option>
+                  <option value="+91">+91 IN</option>
+                </select>
+              </div>
+              <div class="phone-input">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="new-parentphone" placeholder="Parent's Phone" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="new-parentemail" placeholder="Parent's Email" required>
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-user"></i>
+              <input type="text" id="new-username" placeholder="Choose Username" required>
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="new-password" placeholder="Create Password" required>
+            </div>
+
+            <button type="submit" class="btn-primary" onclick="signupUser(event)">
+              <i class="fas fa-user-plus"></i> Create Student Account
+            </button>
+            <p id="signup-msg" class="info-msg"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Clinic Staff Authentication -->
+      <div class="auth-section clinic-section">
+        <h3 style="color: #10b981;"><i class="fas fa-user-md"></i> Clinic Staff Access</h3>
+        
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab clinic-tab active" id="clinic-login-tab">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </button>
+          <button type="button" class="auth-tab clinic-tab" id="clinic-signup-tab">
+            <i class="fas fa-user-plus"></i> Sign Up
+          </button>
+        </div>
+
+        <div class="auth-forms">
+          <form id="clinic-login-form" class="auth-form active" onsubmit="return false;">
+            <div class="input-group">
+              <i class="fas fa-user-md"></i>
+              <input type="text" id="clinic-username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="clinic-password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);" onclick="loginClinicStaff(event)">
+              <i class="fas fa-stethoscope"></i> Clinic Login
+            </button>
+            <p id="clinic-error" class="error-msg"></p>
+          </form>
+
+          <form id="clinic-signup-form" class="auth-form" onsubmit="return false;">
+            <div class="name-group">
+              <div class="input-group">
+                <input type="text" id="clinic-firstname" placeholder="First Name" required>
+              </div>
+              <div class="input-group">
+                <input type="text" id="clinic-lastname" placeholder="Last Name" required>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <i class="fas fa-briefcase-medical"></i>
+              <select id="clinic-position" required>
+                <option value="" disabled selected>Select Position</option>
+                <option value="School Physician">School Physician</option>
+                <option value="School Nurse">School Nurse</option>
+                <option value="Clinic Assistant">Clinic Assistant</option>
+              </select>
+            </div>
+            
+            <div class="input-group">
+              <i class="fas fa-user-md"></i>
+              <input type="text" id="clinic-staff-username" placeholder="Choose Username" required>
+            </div>
+            
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="clinic-staff-password" placeholder="Create Password" required>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);" onclick="signupClinicStaff(event)">
+              <i class="fas fa-user-md"></i> Register Clinic Staff
+            </button>
+            <p id="clinic-signup-msg" class="info-msg"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>   
+  <script src="js/auth.js"></script>
+</body>
+</html>
